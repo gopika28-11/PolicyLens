@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolicyLens | Understand Before You Agree</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #171b35;
+            color: white;
+            padding: 24px 8%;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #8d9cff;
+        }
+
+        header p {
+            margin-top: 7px;
+            color: #c6cbe0;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #68708a;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(20, 25, 60, 0.07);
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 18px 0 9px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d9deeb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 190px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        textarea:focus,
+        input:focus {
+            border-color: #6577e8;
+        }
+
+        .or {
+            text-align: center;
+            color: #8990a5;
+            margin: 17px 0;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            background: #5367dc;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin-top: 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4054c5;
+        }
+
+        button:disabled {
+            background: #9ba5df;
+            cursor: not-allowed;
+        }
+
+        #status {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #5367dc;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .result-section {
+            margin-top: 25px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 18px rgba(20, 25, 60, 0.05);
+        }
+
+        .result-card h3 {
+            margin-bottom: 13px;
+            color: #30395e;
+            font-size: 17px;
+        }
+
+        .result-card p {
+            color: #555e76;
+            line-height: 1.7;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+
+        .result-card ul {
+            padding-left: 22px;
+            color: #555e76;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .flag {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f6;
+            font-size: 14px;
+        }
+
+        .flag:last-child {
+            border-bottom: none;
+        }
+
+        .flag-status {
+            font-weight: bold;
+            font-size: 12px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eef0f5;
+            color: #555e76;
+            white-space: nowrap;
+        }
+
+        .flag-status.found {
+            background: #fff0e8;
+            color: #b34d1c;
+        }
+
+        .flag-status.not-found {
+            background: #e8f7ef;
+            color: #247548;
+        }
+
+        .flag-status.not-mentioned {
+            background: #eef0f5;
+            color: #68708a;
+        }
+
+        footer {
+            text-align: center;
+            color: #8990a5;
+            font-size: 12px;
+            padding: 25px 15px;
+        }
+
+        @media (max-width: 600px) {
+            .intro h1 {
+                font-size: 27px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Policy<span>Lens</span></div>
+        <p>Understand the policies before you agree to them.</p>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h1>Know What You're Agreeing To.</h1>
+            <p>
+                Paste a Terms and Conditions document or Privacy Policy,
+                or enter its URL. PolicyLens will explain the important
+                details in simple English.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Analyze a Policy</h2>
+
+            <label for="policyText">Paste policy text</label>
+            <textarea
+                id="policyText"
+                placeholder="Paste the Terms and Conditions, Privacy Policy or Cookie Policy here..."
+            ></textarea>
+
+            <div class="or">— OR —</div>
+
+            <label for="policyUrl">Enter policy URL</label>
+            <input
+                type="url"
+                id="policyUrl"
+                placeholder="https://example.com/privacy-policy"
+            >
+
+            <button id="analyzeBtn" onclick="analyzePolicy()">
+                Analyze Policy
+            </button>
+
+            <div id="status" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="results" class="result-section hidden">
+
+            <div class="result-card">
+                <h3>Policy Summary</h3>
+                <p id="summary"></p>
+            </div>
+
+            <div class="result-card">
+                <h3>What Are You Agreeing To?</h3>
+                <div id="agreements"></div>
+            </div>
+
+            <div class="result-card">
+                <h3>What Data Is Collected?</h3>
+                <div id="dataCollected"></div>
+            </div>
+
+            <div class="result-card">
+                <h3>Who Can Access Your Data?</h3>
+                <div id="dataShared"></div>
+            </div>
+
+            <div class="result-card">
+                <h3>Important Risk Indicators</h3>
+                <div id="riskFlags"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        PolicyLens — Helping users understand digital policies.
+        AI-generated explanations may contain errors. Always check the original policy.
+    </footer>
+
+    <script>
+        const resultsSection = document.getElementById("results");
+        const statusMessage = document.getElementById("status");
+        const analyzeButton = document.getElementById("analyzeBtn");
+
+        function clearElement(element) {
+            element.replaceChildren();
+        }
+
+        function addText(element, text) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = String(text);
+            element.appendChild(paragraph);
+        }
+
+        function addList(element, items) {
+            clearElement(element);
+
+            if (!Array.isArray(items) || items.length === 0) {
+                addText(element, "Not mentioned in the provided policy.");
+                return;
+            }
+
+            const list = document.createElement("ul");
+
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = String(item);
+                list.appendChild(li);
+            });
+
+            element.appendChild(list);
+        }
+
+        function addRiskFlags(flags) {
+            const container = document.getElementById("riskFlags");
+            clearElement(container);
+
+            if (!flags || typeof flags !== "object") {
+                addText(container, "Risk information is unavailable.");
+                return;
+            }
+
+            const labels = {
+                data_selling: "Data Selling",
+                third_party_sharing: "Third-Party Data Sharing",
+                auto_renewal: "Automatic Renewal",
+                forced_arbitration: "Forced Arbitration",
+                tracking: "Tracking and Monitoring"
+            };
+
+            Object.entries(labels).forEach(([key, label]) => {
+                const flag = flags[key] || {};
+                const status = String(flag.status || "Not mentioned");
+                const description = String(flag.explanation || "");
+
+                const row = document.createElement("div");
+                row.className = "flag";
+
+                const left = document.createElement("div");
+
+                const name = document.createElement("strong");
+                name.textContent = label;
+
+                const explanation = document.createElement("p");
+                explanation.textContent = description || "No explanation available.";
+
+                left.appendChild(name);
+                left.appendChild(explanation);
+
+                const badge = document.createElement("span");
+                badge.className = "flag-status";
+
+                if (status.toLowerCase() === "found") {
+                    badge.classList.add("found");
+                } else if (status.toLowerCase() === "not found") {
+                    badge.classList.add("not-found");
+                } else {
+                    badge.classList.add("not-mentioned");
+                }
+
+                badge.textContent = status;
+
+                row.appendChild(left);
+                row.appendChild(badge);
+                container.appendChild(row);
+            });
+        }
+
+        async function analyzePolicy() {
+            const policyText = document.getElementById("policyText").value.trim();
+            const policyUrl = document.getElementById("policyUrl").value.trim();
+
+            if (!policyText && !policyUrl) {
+                statusMessage.textContent =
+                    "Please paste policy text or enter a policy URL.";
+                return;
+            }
+
+            if (policyText && policyUrl) {
+                statusMessage.textContent =
+                    "Please provide either policy text or a URL, not both.";
+                return;
+            }
+
+            analyzeButton.disabled = true;
+            analyzeButton.textContent = "Analyzing...";
+            statusMessage.textContent = "Please wait while PolicyLens analyzes the policy...";
+            resultsSection.classList.add("hidden");
+
+            try {
+                const response = await fetch("/summarize", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(
+                        policyText
+                            ? { text: policyText }
+                            : { url: policyUrl }
+                    )
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Unable to analyze this policy.");
+                }
+
+                document.getElementById("summary").textContent =
+                    data.summary || "No summary available.";
+
+                addList(
+                    document.getElementById("agreements"),
+                    data.what_you_agree_to
+                );
+
+                addList(
+                    document.getElementById("dataCollected"),
+                    data.data_collected
+                );
+
+                addList(
+                    document.getElementById("dataShared"),
+                    data.data_shared_with
+                );
+
+                addRiskFlags(data.risk_flags);
+
+                resultsSection.classList.remove("hidden");
+                statusMessage.textContent = "Analysis completed successfully.";
+
+            } catch (error) {
+                statusMessage.textContent =
+                    error.message || "Something went wrong. Please try again.";
+
+            } finally {
+                analyzeButton.disabled = false;
+                analyzeButton.textContent = "Analyze Policy";
+            }
+        }
+    </script>
+
+</body>
+</html>
